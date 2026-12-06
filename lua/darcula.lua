@@ -62,7 +62,15 @@ M.setup = function(args)
 
   vim.g.colors_name = "darcula-dark"
   vim.o.termguicolors = true
+  M.colors = color
   M.configure_highlights(color)
+end
+
+---Get the active color palette (after theme and override are applied).
+---Useful for statusline/tabline plugins such as heirline.nvim.
+---@return table colors
+M.get_colors = function()
+  return M.colors or require("darcula.default_colors")
 end
 
 ---@param color table Color palette
@@ -318,7 +326,7 @@ M.configure_highlights = function(color)
     hi(0, "SnacksPickerDirectory", { fg = fg, bold = true })
     hi(0, "SnacksPickerDir", { fg = fg })
   end
-  hi(0, "Error", { bg = color.red, ctermbg = 9, ctermfg = 15, fg = color.dark })
+  hi(0, "Error", { ctermfg = 9, fg = color.red, bold = true })
   hi(0, "ErrorMsg", { ctermbg = 1, ctermfg = 15, fg = color.red })
   hi(0, "Exception", { fg = color.red })
   hi(0, "EyelinerDimmed", { fg = color.medium_gray })

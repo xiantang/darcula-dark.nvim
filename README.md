@@ -165,6 +165,7 @@ See the full list in `colors/themes/darcula.json`
 * scrollbar.nvim
 * lualine.nvim
 * snacks.nvim
+* heirline.nvim (via `get_colors()`)
 
 ## Usage
 
@@ -192,6 +193,18 @@ colorscheme darcula-solid
 
 " Use Dracula theme
 colorscheme dracula
+```
+
+### Heirline / statusline integration
+
+Use `get_colors()` to reuse the active palette (including any `theme` or `override`) in
+statusline/tabline plugins such as heirline.nvim:
+
+```lua
+local colors = require("darcula").get_colors()
+
+-- e.g. AstroNvim heirline colors
+buffer_picker_fg = colors.red
 ```
 
 ## Requirements
