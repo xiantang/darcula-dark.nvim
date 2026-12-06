@@ -1,5 +1,5 @@
 *darcula-dark.txt*
-                              For Neovim >= 0.8.3    Last change: 2026 July 18
+                          For Neovim >= 0.8.3    Last change: 2026 December 06
 
 ==============================================================================
 Table of Contents                             *darcula-dark-table-of-contents*
@@ -99,22 +99,22 @@ You can create your own theme JSON file and load it:
     require("darcula").setup({
         theme = "darcula"  -- loads built-in colors/themes/darcula.json
     })
-    
+
     -- Use Darcula Solid theme (darker backgrounds, flatter UI)
     require("darcula").setup({
         theme = "darcula-solid"  -- loads built-in colors/themes/darcula-solid.json
     })
-    
+
     -- Use Dracula theme (official Dracula spec-compliant theme)
     require("darcula").setup({
         theme = "dracula"  -- loads built-in colors/themes/dracula.json
     })
-    
+
     -- Or load from custom path
     require("darcula").setup({
         theme = "~/.config/nvim/themes/my-darcula.json"
     })
-    
+
     -- Combine theme with override
     require("darcula").setup({
         theme = "darcula",
@@ -192,6 +192,7 @@ SUPPORTED PLUGINS *darcula-dark-‍-darcula-dark-for-neovim-supported-plugins*
 - scrollbar.nvim
 - lualine.nvim
 - snacks.nvim
+- heirline.nvim (via `get_colors()`)
 
 
 USAGE                         *darcula-dark-‍-darcula-dark-for-neovim-usage*
@@ -202,10 +203,10 @@ LUA ~
 >lua
     -- Use default Darcula theme
     vim.cmd.colorscheme("darcula-dark")
-    
+
     -- Use Darcula Solid theme
     vim.cmd.colorscheme("darcula-solid")
-    
+
     -- Use Dracula theme
     vim.cmd.colorscheme("dracula")
 <
@@ -216,12 +217,25 @@ VIMSCRIPT ~
 >vimscript
     " Use default Darcula theme
     colorscheme darcula-dark
-    
+
     " Use Darcula Solid theme
     colorscheme darcula-solid
-    
+
     " Use Dracula theme
     colorscheme dracula
+<
+
+
+HEIRLINE / STATUSLINE INTEGRATION ~
+
+Use `get_colors()` to reuse the active palette (including any `theme` or
+`override`) in statusline/tabline plugins such as heirline.nvim:
+
+>lua
+    local colors = require("darcula").get_colors()
+
+    -- e.g. AstroNvim heirline colors
+    buffer_picker_fg = colors.red
 <
 
 
