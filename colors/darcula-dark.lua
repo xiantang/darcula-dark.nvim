@@ -1,1 +1,1 @@
-require("darcula").setup()
+require("darcula").load()

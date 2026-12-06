@@ -84,4 +84,48 @@ describe("darcula-dark colorscheme", function()
       assert.equals("#ff0000", hex(get_hl("Error").fg))
     end)
   end)
+  describe("config persists across :colorscheme", function()
+    it("keeps override after setup() then colorscheme darcula-dark", function()
+      require("darcula").setup({
+        override = function()
+          return { red = "#ff0000" }
+        end,
+      })
+      vim.cmd.colorscheme("darcula-dark")
+
+      assert.equals("#ff0000", require("darcula").get_colors().red)
+      assert.equals("#ff0000", hex(get_hl("Error").fg))
+    end)
+
+    it("keeps theme after setup() then colorscheme darcula-dark", function()
+      local dracula = require("darcula.theme_loader").load("dracula")
+      require("darcula").setup({ theme = "dracula" })
+      vim.cmd.colorscheme("darcula-dark")
+
+      assert.equals(dracula.background, require("darcula").get_colors().background)
+    end)
+
+    it("keeps integrations disabled after colorscheme reload", function()
+      require("darcula").setup({ opt = { integrations = { telescope = false } } })
+      vim.cmd("highlight clear")
+      vim.cmd.colorscheme("darcula-dark")
+
+      assert.same({}, get_hl("TelescopeBorder"))
+    end)
+
+    it("colorscheme dracula forces its theme but still applies override", function()
+      local dracula = require("darcula.theme_loader").load("dracula")
+      require("darcula").setup({
+        theme = "darcula-solid",
+        override = function()
+          return { red = "#ff0000" }
+        end,
+      })
+      vim.cmd.colorscheme("dracula")
+
+      local colors = require("darcula").get_colors()
+      assert.equals(dracula.background, colors.background)
+      assert.equals("#ff0000", colors.red)
+    end)
+  end)
 end)

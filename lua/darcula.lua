@@ -21,37 +21,38 @@ local M = {}
 ---@type Config
 M.config = config
 
----@param args Config?
--- you can define your setup function here. Usually configurations can be merged, accepting outside params and
--- you can also put some validation here for those.
-M.setup = function(args)
-  M.config = vim.tbl_deep_extend("force", M.config, args or {})
+---Resolve the color palette for a theme, applying the configured override.
+---@param theme? string Theme name or path to theme JSON file
+---@return table color
+local function resolve_colors(theme)
+  local default_colors = require("darcula.default_colors")
+  local color = default_colors
+
+  if theme then
+    local loaded_colors, err = require("darcula.theme_loader").load(theme)
+    if loaded_colors then
+      -- Merge loaded colors with defaults (allows partial themes)
+      color = vim.tbl_deep_extend("force", default_colors, loaded_colors)
+    else
+      vim.notify("darcula-dark: " .. err .. ", using default colors", vim.log.levels.WARN)
+    end
+  end
+
+  if type(M.config.override) == "function" then
+    color = vim.tbl_deep_extend("force", color, M.config.override(color) or {})
+  end
+
+  return color
+end
+
+---Apply highlights for a theme using the stored config.
+---@param theme? string Theme name or path to theme JSON file
+local function apply(theme)
   if vim.g.colors_name ~= nil then
     vim.cmd("highlight clear")
   end
 
-  -- Load colors from theme file or use defaults
-  local color
-  if args and args.theme then
-    local loader = require("darcula.theme_loader")
-    local loaded_colors, err = loader.load(args.theme)
-    if loaded_colors then
-      -- Merge loaded colors with defaults (allows partial themes)
-      local default_colors = require("darcula.default_colors")
-      color = vim.tbl_deep_extend("force", default_colors, loaded_colors)
-    else
-      vim.notify("darcula-dark: " .. err .. ", using default colors", vim.log.levels.WARN)
-      color = require("darcula.default_colors")
-    end
-  else
-    color = require("darcula.default_colors")
-  end
-
-  -- Apply override function if provided
-  if args and type(args.override) == "function" then
-    local c = args.override(color)
-    color = vim.tbl_deep_extend("force", color, c)
-  end
+  local color = resolve_colors(theme)
 
   -- neovim version should be higher than 0.8.3
   if vim.fn.has("nvim-0.8.3") == 0 then
@@ -64,6 +65,20 @@ M.setup = function(args)
   vim.o.termguicolors = true
   M.colors = color
   M.configure_highlights(color)
+end
+
+---Merge user config and apply the colorscheme. The config is kept, so a later
+---`:colorscheme darcula-dark` still honours `theme` and `override`.
+---@param args Config?
+M.setup = function(args)
+  M.config = vim.tbl_deep_extend("force", M.config, args or {})
+  apply(M.config.theme)
+end
+
+---Load the colorscheme with the stored config. Used by `colors/*.lua`.
+---@param theme? string Theme to force (e.g. "dracula"); defaults to the configured theme
+M.load = function(theme)
+  apply(theme or M.config.theme)
 end
 
 ---Get the active color palette (after theme and override are applied).

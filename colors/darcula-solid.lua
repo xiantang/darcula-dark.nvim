@@ -1,1 +1,1 @@
-require("darcula").setup({ theme = "darcula-solid" })
+require("darcula").load("darcula-solid")
