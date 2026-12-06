@@ -1,1 +1,1 @@
-require("darcula").setup({ theme = "dracula" })
+require("darcula").load("dracula")
