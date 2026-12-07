@@ -160,6 +160,9 @@ See the full list in `colors/themes/darcula.json`
 * eyeline.nvim
 * gitsign.nvim
 * hop.nvim
+* [nvim-tree.lua](https://github.com/nvim-tree/nvim-tree.lua)
+* [which-key.nvim](https://github.com/folke/which-key.nvim)
+* [indent-blankline.nvim](https://github.com/lukas-reineke/indent-blankline.nvim) (v2 and v3)
 * nerdtree.vim
 * lspsaga.nvim
 * scrollbar.nvim
