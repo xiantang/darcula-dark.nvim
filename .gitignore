@@ -1,2 +1,6 @@
 vendor/plenary.nvim
 doc/tags
+
+vendor/nvim-tree.lua
+vendor/which-key.nvim
+vendor/indent-blankline.nvim

@@ -4,6 +4,7 @@ TESTS_DIR=tests/
 .PHONY: test
 
 test:
+	@sh tests/plugin-deps.sh
 	@nvim \
 		--headless \
 		--noplugin \
