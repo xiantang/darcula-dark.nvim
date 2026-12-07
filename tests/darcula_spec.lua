@@ -25,6 +25,23 @@ describe("darcula-dark colorscheme", function()
     end)
   end
 
+  it("applies the active palette to plugin highlights in each colorscheme", function()
+    for _, name in ipairs({ "darcula-dark", "darcula-solid", "dracula" }) do
+      vim.cmd.colorscheme(name)
+      local colors = require("darcula").get_colors()
+      for group, expected in pairs({
+        NvimTreeFolderIcon = colors.light_blue,
+        WhichKeyGroup = colors.golden_yellow,
+        IblIndent = colors.dark_grey,
+        IblScope = colors.silver_gray,
+        IblWhitespace = colors.medium_gray,
+      }) do
+        local highlight = vim.api.nvim_get_hl(0, { name = group, link = false })
+        assert.equals(expected:lower(), hex(highlight.fg), name .. " " .. group)
+      end
+    end
+  end)
+
   describe("Error highlight (#7)", function()
     it("uses a red foreground with no background", function()
       vim.cmd.colorscheme("darcula-dark")

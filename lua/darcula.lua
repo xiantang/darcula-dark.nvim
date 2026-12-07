@@ -374,6 +374,29 @@ M.configure_highlights = function(color)
   hi(0, "ImplementsIcon", { fg = color.bright_yellow_green })
   hi(0, "IncSearch", { bg = color.light_brown, fg = color.background })
   hi(0, "Include", { fg = color.copper_brown })
+
+  -- nvim-tree.lua
+  hi(0, "NvimTreeFolderName", { link = "Directory" })
+  hi(0, "NvimTreeFolderIcon", { link = "Directory" })
+  hi(0, "NvimTreeOpenedFolderName", { fg = color.light_blue, bold = true })
+  hi(0, "NvimTreeRootFolder", { fg = color.light_blue, bold = true })
+  hi(0, "NvimTreeIndentMarker", { fg = color.dark_grey })
+  hi(0, "NvimTreeGitDirtyIcon", { fg = color.golden_yellow })
+  hi(0, "NvimTreeGitNewIcon", { fg = color.green })
+  hi(0, "NvimTreeGitDeletedIcon", { fg = color.red })
+
+  -- which-key.nvim
+  hi(0, "WhichKey", { fg = color.light_blue, bold = true })
+  hi(0, "WhichKeyGroup", { fg = color.golden_yellow })
+  hi(0, "WhichKeyDesc", { fg = color.grey })
+  hi(0, "WhichKeySeparator", { fg = color.silver_gray })
+  hi(0, "WhichKeyNormal", { link = "NormalFloat" })
+  hi(0, "WhichKeyBorder", { link = "FloatBorder" })
+
+  -- indent-blankline.nvim
+  hi(0, "IblIndent", { link = "IndentBlanklineChar" })
+  hi(0, "IblWhitespace", { link = "IndentBlanklineSpaceChar" })
+  hi(0, "IblScope", { link = "IndentBlanklineContextChar" })
   hi(0, "IndentBlanklineChar", { fg = color.dark_grey, nocombine = true })
   hi(0, "IndentBlanklineContextChar", { fg = color.silver_gray, nocombine = true })
   hi(0, "IndentBlanklineContextStart", { sp = color.golden_yellow, underline = true })
