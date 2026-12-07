@@ -1,5 +1,5 @@
 *darcula-dark.txt*
-                          For Neovim >= 0.8.3    Last change: 2026 December 06
+                          For Neovim >= 0.8.3    Last change: 2026 December 07
 
 ==============================================================================
 Table of Contents                             *darcula-dark-table-of-contents*
@@ -187,6 +187,9 @@ SUPPORTED PLUGINS *darcula-dark-‍-darcula-dark-for-neovim-supported-plugins*
 - eyeline.nvim
 - gitsign.nvim
 - hop.nvim
+- nvim-tree.lua <https://github.com/nvim-tree/nvim-tree.lua>
+- which-key.nvim <https://github.com/folke/which-key.nvim>
+- indent-blankline.nvim <https://github.com/lukas-reineke/indent-blankline.nvim> (v2 and v3)
 - nerdtree.vim
 - lspsaga.nvim
 - scrollbar.nvim
