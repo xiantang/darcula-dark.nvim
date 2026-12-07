@@ -5,14 +5,15 @@
 Table of Contents                             *darcula-dark-table-of-contents*
 
 1. ‍ Darcula Dark for Neovim      |darcula-dark-‍-darcula-dark-for-neovim|
-  - Installation       |darcula-dark-‍-darcula-dark-for-neovim-installation|
-  - Built-in Themes |darcula-dark-‍-darcula-dark-for-neovim-built-in-themes|
-  - TODO                       |darcula-dark-‍-darcula-dark-for-neovim-todo|
-  - Supported Plugins|darcula-dark-‍-darcula-dark-for-neovim-supported-plugins|
-  - Usage                     |darcula-dark-‍-darcula-dark-for-neovim-usage|
   - Requirements       |darcula-dark-‍-darcula-dark-for-neovim-requirements|
+  - Installation       |darcula-dark-‍-darcula-dark-for-neovim-installation|
+  - Usage                     |darcula-dark-‍-darcula-dark-for-neovim-usage|
+  - Built-in Themes |darcula-dark-‍-darcula-dark-for-neovim-built-in-themes|
+  - Customization     |darcula-dark-‍-darcula-dark-for-neovim-customization|
+  - Supported Plugins|darcula-dark-‍-darcula-dark-for-neovim-supported-plugins|
   - Health Check       |darcula-dark-‍-darcula-dark-for-neovim-health-check|
   - Troubleshooting |darcula-dark-‍-darcula-dark-for-neovim-troubleshooting|
+  - TODO                       |darcula-dark-‍-darcula-dark-for-neovim-todo|
   - Alternatives       |darcula-dark-‍-darcula-dark-for-neovim-alternatives|
   - Credits                 |darcula-dark-‍-darcula-dark-for-neovim-credits|
 2. Links                                                  |darcula-dark-links|
@@ -26,109 +27,151 @@ hours of coding, offering a dark theme that’s easy on the eyes. Despite
 trying various alternatives in Neovim, we found nothing quite matched up, hence
 we embarked on creating this color scheme ourselves.
 
-comparing with the original Darcula theme in GoLand:
+Compared with the original Darcula theme in GoLand:
+
+
+REQUIREMENTS           *darcula-dark-‍-darcula-dark-for-neovim-requirements*
+
+- Neovim v0.8.3 or higher (uses LSP semantic tokens)
+- nvim-treesitter/nvim-treesitter <https://github.com/nvim-treesitter/nvim-treesitter>
 
 
 INSTALLATION           *darcula-dark-‍-darcula-dark-for-neovim-installation*
-
-To install this color scheme, add the following to your plugin configuration:
 
 
 LAZY.NVIM ~
 
 >lua
     {
-        "xiantang/darcula-dark.nvim",
-        dependencies = {
-            "nvim-treesitter/nvim-treesitter",
-        },
+      "xiantang/darcula-dark.nvim",
+      dependencies = {
+        "nvim-treesitter/nvim-treesitter",
+      },
     }
 <
 
 
-CUSTOMIZATION ~
+PACKER.NVIM ~
 
-You can customize darcula-dark in several ways:
+>lua
+    use({
+      "xiantang/darcula-dark.nvim",
+      requires = { "nvim-treesitter/nvim-treesitter" },
+    })
+<
 
 
-OPTION 1: DISABLE PLUGIN INTEGRATIONS
+USAGE                         *darcula-dark-‍-darcula-dark-for-neovim-usage*
+
+
+LUA ~
+
+>lua
+    -- Use default Darcula theme
+    vim.cmd.colorscheme("darcula-dark")
+
+    -- Use Darcula Solid theme
+    vim.cmd.colorscheme("darcula-solid")
+
+    -- Use Dracula theme
+    vim.cmd.colorscheme("dracula")
+<
+
+
+VIMSCRIPT ~
+
+>vim
+    " Use default Darcula theme
+    colorscheme darcula-dark
+
+    " Use Darcula Solid theme
+    colorscheme darcula-solid
+
+    " Use Dracula theme
+    colorscheme dracula
+<
+
+
+BUILT-IN THEMES     *darcula-dark-‍-darcula-dark-for-neovim-built-in-themes*
+
+- **darcula**: the original Darcula theme (default)
+- **darcula-solid**: Darcula Solid theme with darker backgrounds and flatter UI
+- **dracula**: official Dracula theme (spec-compliant <https://spec.draculatheme.com/>)
+
+
+CUSTOMIZATION         *darcula-dark-‍-darcula-dark-for-neovim-customization*
+
+You can customize darcula-dark in several ways.
+
+
+OPTION 1: DISABLE PLUGIN INTEGRATIONS ~
 
 >lua
     return {
-        {
-            "xiantang/darcula-dark.nvim",
-            config = function()
-                -- setup must be called before loading
-                require("darcula").setup({
-                    opt = {
-                        integrations = {
-                            telescope = false,
-                            snacks = true,
-                            lualine = true,
-                            lsp_semantics_token = true,
-                            nvim_cmp = true,
-                            dap_nvim = true,
-                        },
-                    },
-                })
-            end,
-        },
+      {
+        "xiantang/darcula-dark.nvim",
+        config = function()
+          -- setup must be called before loading
+          require("darcula").setup({
+            opt = {
+              integrations = {
+                telescope = false,
+                snacks = true,
+                lualine = true,
+                lsp_semantics_token = true,
+                nvim_cmp = true,
+                dap_nvim = true,
+              },
+            },
+          })
+        end,
+      },
     }
 <
 
 
-OPTION 2: OVERRIDE SPECIFIC COLORS
+OPTION 2: OVERRIDE SPECIFIC COLORS ~
 
 >lua
     require("darcula").setup({
-        override = function(c)
-            return {
-                background = "#333333",
-                dark = "#000000"
-            }
-        end,
+      override = function(c)
+        return {
+          background = "#333333",
+          dark = "#000000",
+        }
+      end,
     })
 <
 
 
-OPTION 3: USE CUSTOM THEME FILE (NEW!)
-
-You can create your own theme JSON file and load it:
+OPTION 3: USE A THEME FILE ~
 
 >lua
-    require("darcula").setup({
-        theme = "darcula"  -- loads built-in colors/themes/darcula.json
-    })
+    -- Load built-in colors/themes/darcula.json
+    require("darcula").setup({ theme = "darcula" })
 
-    -- Use Darcula Solid theme (darker backgrounds, flatter UI)
-    require("darcula").setup({
-        theme = "darcula-solid"  -- loads built-in colors/themes/darcula-solid.json
-    })
+    -- Darcula Solid (darker backgrounds, flatter UI): colors/themes/darcula-solid.json
+    require("darcula").setup({ theme = "darcula-solid" })
 
-    -- Use Dracula theme (official Dracula spec-compliant theme)
-    require("darcula").setup({
-        theme = "dracula"  -- loads built-in colors/themes/dracula.json
-    })
+    -- Dracula (official spec-compliant theme): colors/themes/dracula.json
+    require("darcula").setup({ theme = "dracula" })
 
-    -- Or load from custom path
-    require("darcula").setup({
-        theme = "~/.config/nvim/themes/my-darcula.json"
-    })
+    -- Load from a custom path
+    require("darcula").setup({ theme = "~/.config/nvim/themes/my-darcula.json" })
 
-    -- Combine theme with override
+    -- Combine a theme with an override
     require("darcula").setup({
-        theme = "darcula",
-        override = function(c)
-            return { background = "#1E1E1E" }
-        end
+      theme = "darcula",
+      override = function(c)
+        return { background = "#1E1E1E" }
+      end,
     })
 <
 
 
 CREATING CUSTOM THEMES ~
 
-You can create your own theme by making a JSON file with the following
-structure:
+Create a JSON file with the following structure:
 
 >json
     {
@@ -143,38 +186,26 @@ structure:
     }
 <
 
-**Key points:** - The `colors` object must contain color definitions in
-`#RRGGBB` hex format - You can define only the colors you want to override
-(partial themes are supported) - Missing colors will fall back to default
-values - See `colors/themes/darcula.json` for a complete reference of all
-available color names
+Key points:
 
-**Color names reference:** Primary colors: `green`, `red`, `grey`, `dark`,
-`background`, etc. See the full list in `colors/themes/darcula.json`
+- The `colors` object must contain color definitions in `#RRGGBB` hex format.
+- You can define only the colors you want to override (partial themes are supported).
+- Missing colors fall back to default values.
+- Primary color names include `green`, `red`, `grey`, `dark` and `background`. See `colors/themes/darcula.json` for
+    the complete list.
 
 
-PACKER.NVIM ~
+HEIRLINE / STATUSLINE INTEGRATION ~
+
+Use `get_colors()` to reuse the active palette (including any `theme` or
+`override`) in statusline/tabline plugins such as heirline.nvim:
 
 >lua
-      use {
-        'xiantang/darcula-dark.nvim',
-        requires = {"nvim-treesitter/nvim-treesitter"}
-      }
+    local colors = require("darcula").get_colors()
+
+    -- e.g. AstroNvim heirline colors
+    buffer_picker_fg = colors.red
 <
-
-
-BUILT-IN THEMES     *darcula-dark-‍-darcula-dark-for-neovim-built-in-themes*
-
-- **darcula** - The original Darcula theme (default)
-- **darcula-solid** - Darcula Solid theme with darker backgrounds and flatter UI
-- **dracula** - Official Dracula theme (spec-compliant <https://spec.draculatheme.com/>)
-
-
-TODO                           *darcula-dark-‍-darcula-dark-for-neovim-todo*
-
-- support Darcula Solid Theme https://plugins.jetbrains.com/plugin/13920-darcula-solid-theme
-- support Dracula Theme https://spec.draculatheme.com/
-- support more plugins
 
 
 SUPPORTED PLUGINS *darcula-dark-‍-darcula-dark-for-neovim-supported-plugins*
@@ -198,56 +229,6 @@ SUPPORTED PLUGINS *darcula-dark-‍-darcula-dark-for-neovim-supported-plugins*
 - heirline.nvim (via `get_colors()`)
 
 
-USAGE                         *darcula-dark-‍-darcula-dark-for-neovim-usage*
-
-
-LUA ~
-
->lua
-    -- Use default Darcula theme
-    vim.cmd.colorscheme("darcula-dark")
-
-    -- Use Darcula Solid theme
-    vim.cmd.colorscheme("darcula-solid")
-
-    -- Use Dracula theme
-    vim.cmd.colorscheme("dracula")
-<
-
-
-VIMSCRIPT ~
-
->vimscript
-    " Use default Darcula theme
-    colorscheme darcula-dark
-
-    " Use Darcula Solid theme
-    colorscheme darcula-solid
-
-    " Use Dracula theme
-    colorscheme dracula
-<
-
-
-HEIRLINE / STATUSLINE INTEGRATION ~
-
-Use `get_colors()` to reuse the active palette (including any `theme` or
-`override`) in statusline/tabline plugins such as heirline.nvim:
-
->lua
-    local colors = require("darcula").get_colors()
-
-    -- e.g. AstroNvim heirline colors
-    buffer_picker_fg = colors.red
-<
-
-
-REQUIREMENTS           *darcula-dark-‍-darcula-dark-for-neovim-requirements*
-
-This color scheme requires Neovim v0.8.3 or higher, as it uses LSP Semantic
-tokens. It also depends on nvim-treesitter/nvim-treesitter.
-
-
 HEALTH CHECK           *darcula-dark-‍-darcula-dark-for-neovim-health-check*
 
 Run `:checkhealth darcula` to verify your setup and troubleshoot any issues:
@@ -256,32 +237,34 @@ Run `:checkhealth darcula` to verify your setup and troubleshoot any issues:
     :checkhealth darcula
 <
 
-The health check will verify: - Neovim version compatibility (>= 0.8.3) - True
-color (24-bit) support detection - Terminal configuration ($TERM, $COLORTERM) -
-`termguicolors` setting - Required dependencies (nvim-treesitter) - Theme
-loading status - Terminal-specific configuration advice (tmux, alacritty,
-kitty, etc.)
+The health check verifies:
+
+- Neovim version compatibility (>= 0.8.3)
+- True color (24-bit) support detection
+- Terminal configuration (`$TERM`, `$COLORTERM`)
+- `termguicolors` setting
+- Required dependencies (nvim-treesitter)
+- Theme loading status
+- Terminal-specific configuration advice (tmux, alacritty, kitty, etc.)
 
 
-AUTO-FIX FOR TERMGUICOLORS ~
+ENABLING TERMGUICOLORS ~
 
-If the health check reports that `termguicolors` is not enabled, you can:
+If the health check reports that `termguicolors` is not enabled:
 
-**Temporary fix (current session):**
+Temporary fix (current session):
 
 >vim
     :lua vim.o.termguicolors = true
 <
 
-**Permanent fix - add to your config:**
-
-Lua (`init.lua`):
+Permanent fix, Lua (`init.lua`):
 
 >lua
     vim.o.termguicolors = true
 <
 
-VimScript (`init.vim`):
+Permanent fix, VimScript (`init.vim`):
 
 >vim
     set termguicolors
@@ -307,14 +290,15 @@ configuration.
 
 3. **Common issues and solutions**:
 
-- **Colors look wrong**: Enable `termguicolors` (see health check)
-- **Using tmux**: Add to `~/.tmux.conf`:
+- **Colors look wrong**: enable `termguicolors` (see
+    |darcula-dark-‍-darcula-dark-for-neovim-health-check|).
+- **Using tmux**: add to `~/.tmux.conf`:
 
 >bash
         set -g default-terminal "tmux-256color"
         set -ag terminal-overrides ",xterm-256color:RGB"
 <
-- **Using Alacritty**: Add to `alacritty.yml`:
+- **Using Alacritty**: add to `alacritty.yml`:
 
 >yaml
         env:
@@ -329,9 +313,16 @@ configuration.
 
 
 4. **Complete terminal setup guide**:
-https://gist.github.com/andersevenrud/015e61af2fd264371032763d4ed965b6
+<https://gist.github.com/andersevenrud/015e61af2fd264371032763d4ed965b6>
 
 
+
+
+TODO                           *darcula-dark-‍-darcula-dark-for-neovim-todo*
+
+- Support Darcula Solid Theme <https://plugins.jetbrains.com/plugin/13920-darcula-solid-theme>
+- Support Dracula Theme <https://spec.draculatheme.com/>
+- Support more plugins
 
 
 ALTERNATIVES           *darcula-dark-‍-darcula-dark-for-neovim-alternatives*
